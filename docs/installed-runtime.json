@@ -1,0 +1,456 @@
+{
+  "backend_restart": {
+    "new_pid": 58941,
+    "new_process_id": "19f4a72a43324a1e8951072dba516441",
+    "stopped": {
+      "exit_code": -15,
+      "pid": 58892
+    }
+  },
+  "checks": {
+    "backend_restart_recovers_without_weakening_authorization": true,
+    "invalid_cryptography_claims_scope_and_membership_deny": true,
+    "policy_failure_denies_and_only_exact_bytes_restore": true,
+    "sanitized_bounded_decisions_and_secret_free_evidence": true,
+    "spoofed_headers_discarded_and_direct_backends_enforce": true,
+    "three_independent_services_and_disposable_keys": true,
+    "valid_access_reaches_both_independent_backends": true
+  },
+  "cleanup": {
+    "all_cleanup_attempts_succeeded": true,
+    "http_clients_closed": true,
+    "owned_descriptors_closed": true,
+    "owned_listeners_closed": true,
+    "owned_processes_exited": true,
+    "owned_temporary_keys_removed": true
+  },
+  "cryptographic_runtime": {
+    "cryptography": "51.0.1",
+    "native_security_assessment": "not performed by the Python dependency audit",
+    "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+    "pyjwt": "2.15.1"
+  },
+  "final_audit": {
+    "documents": {
+      "allowed": 1,
+      "denied": 1,
+      "last_decision": {
+        "action": "documents:read",
+        "allowed": false,
+        "correlation_id": "6a8f2eeb8e6d47c1bccf5783ff9df6bd",
+        "reason": "missing_token",
+        "resource": "doc-harbor",
+        "subject": null,
+        "tenant": null
+      },
+      "retained_decisions": 2
+    },
+    "gateway": {
+      "allowed": 6,
+      "denied": 12,
+      "last_decision": {
+        "action": "documents:read",
+        "allowed": true,
+        "correlation_id": "3525b64cb9b441d6bf8dfac558727dc2",
+        "reason": "allowed",
+        "resource": "doc-harbor",
+        "subject": "alice",
+        "tenant": "harbor"
+      },
+      "retained_decisions": 18
+    },
+    "metrics": {
+      "allowed": 1,
+      "denied": 3,
+      "last_decision": {
+        "action": "metrics:read",
+        "allowed": false,
+        "correlation_id": "45c845fc67e440928bb2468f78371586",
+        "reason": "invalid_token",
+        "resource": "metric-harbor",
+        "subject": null,
+        "tenant": null
+      },
+      "retained_decisions": 4
+    }
+  },
+  "initial_health": {
+    "documents": {
+      "key_fingerprints": {
+        "delegation_public_sha256": "b1e6687aea2c1a82368ae14ea34fde706a5933bd274e3ed12b0bd13954968bda"
+      },
+      "pid": 58892,
+      "policy_sha256": "0fb259b16bce04730f1ce389c3255215709c6bed78e37694fedd468f125a7d9e",
+      "process_id": "2aeb6596b1cc4aecbb149ad5bfa69acc",
+      "role": "documents"
+    },
+    "gateway": {
+      "key_fingerprints": {
+        "access_public_sha256": "168d4b6fe01ace7f4dd48c0459bdaefc951e9f1141f9459c054ac16ab538d6ed",
+        "delegation_public_sha256": "b1e6687aea2c1a82368ae14ea34fde706a5933bd274e3ed12b0bd13954968bda"
+      },
+      "pid": 58908,
+      "policy_sha256": "0fb259b16bce04730f1ce389c3255215709c6bed78e37694fedd468f125a7d9e",
+      "process_id": "ff8e03cb338d45d2a17a6b4689e2731e",
+      "role": "gateway"
+    },
+    "metrics": {
+      "key_fingerprints": {
+        "delegation_public_sha256": "b1e6687aea2c1a82368ae14ea34fde706a5933bd274e3ed12b0bd13954968bda"
+      },
+      "pid": 58900,
+      "policy_sha256": "0fb259b16bce04730f1ce389c3255215709c6bed78e37694fedd468f125a7d9e",
+      "process_id": "745ce71137954393ab95adc1a0a14737",
+      "role": "metrics"
+    }
+  },
+  "keys": {
+    "key_fingerprints": {
+      "access_public_sha256": "168d4b6fe01ace7f4dd48c0459bdaefc951e9f1141f9459c054ac16ab538d6ed",
+      "delegation_public_sha256": "b1e6687aea2c1a82368ae14ea34fde706a5933bd274e3ed12b0bd13954968bda"
+    },
+    "status": "initialized"
+  },
+  "observations": [
+    {
+      "correlation_id": "3c7060e5c3d441deb9b2a3157f4a86e0",
+      "destination": "gateway",
+      "id": "valid-documents",
+      "result": {
+        "content": "Fictional Harbor guide",
+        "resource": "doc-harbor",
+        "service": "documents",
+        "subject": "alice",
+        "tenant": "harbor"
+      },
+      "status": 200,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "correlation_id": "8111194a3a6a4b2487d3f9ebc1db803f",
+      "destination": "gateway",
+      "id": "valid-metrics",
+      "result": {
+        "content": "Fictional Harbor count: 7",
+        "resource": "metric-harbor",
+        "service": "metrics",
+        "subject": "alice",
+        "tenant": "harbor"
+      },
+      "status": 200,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "correlation_id": "c4f243e797a347b4ad75792951ee7120",
+      "destination": "gateway",
+      "id": "valid-second-tenant",
+      "result": {
+        "content": "Fictional Meadow guide",
+        "resource": "doc-meadow",
+        "service": "documents",
+        "subject": "bob",
+        "tenant": "meadow"
+      },
+      "status": 200,
+      "token_sha256": "42ee3ed89a6f7f56f04f6f3cf518394d07cf58c835b337ae4fd1092c40f46cfe"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "e918af6a15e54d99b5d1e958442d3117",
+      "destination": "gateway",
+      "error": "policy_denied",
+      "id": "insufficient-scope",
+      "status": 403,
+      "token_sha256": "04cd5d8cfb760fdfc30ac197699e47bab806e2101a8c6ebf3c2b2d2ed7097166"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "094df7fbbdd043e9830c9233b630fd26",
+      "destination": "gateway",
+      "error": "policy_denied",
+      "id": "cross-tenant",
+      "status": 403,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "3236d7d618f942ca8d25004a19e158e9",
+      "destination": "gateway",
+      "error": "policy_denied",
+      "id": "tenant-membership",
+      "status": 403,
+      "token_sha256": "c9e0e2e3b403f9df43b265002345f441cfc84eed8b571b2317627dc5e5e18fcf"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "c8aa8026c686459da62183a34c8e23b3",
+      "destination": "gateway",
+      "error": "policy_denied",
+      "id": "unknown-subject",
+      "status": 403,
+      "token_sha256": "aacee555484b02b5f8d738519797c7fe9620a562c22afee65cdbe0dea62ff7c3"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "4f72dce3760f40518251b1696df10259",
+      "destination": "gateway",
+      "error": "policy_denied",
+      "id": "unknown-resource",
+      "status": 403,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "0f6271606ecd4f76aa90d1b3b64515f8",
+      "destination": "gateway",
+      "error": "invalid_token",
+      "id": "wrong-issuer",
+      "status": 401,
+      "token_sha256": "c4811cce1b61b412e246dc6381f4d5a7ad08b6ae2483585656dd4fce13ca950b"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "60d6a39976f2405e9df51f255da0218e",
+      "destination": "gateway",
+      "error": "invalid_token",
+      "id": "wrong-audience",
+      "status": 401,
+      "token_sha256": "14c241264a26ae24d130a9a56f4c1b21a878bfd79d5049b8d68be96ac5cf4ea1"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "4d9b5d25106c42acade0ce2cf0d0a7aa",
+      "destination": "gateway",
+      "error": "invalid_token",
+      "id": "expired",
+      "status": 401,
+      "token_sha256": "2966cedbccfe897e97646f095d9afdddf32480d1d175191da16e07aede6e9769"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "65faeb8391814c0a8d7fcc1d6476028a",
+      "destination": "gateway",
+      "error": "invalid_token",
+      "id": "bad-signature",
+      "status": 401,
+      "token_sha256": "233459d083c43229586c50682bacdb915a28e04fee7a52fd608139234321e860"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "b7a009c23e624af4a6dc9115a18b6dd9",
+      "destination": "gateway",
+      "error": "invalid_token",
+      "id": "wrong-algorithm",
+      "status": 401,
+      "token_sha256": "fe54e9d06f68103a122597de7db5764dfb6b79af7ed03f184e3013119e2e1f0f"
+    },
+    {
+      "correlation_id": "997ba80b43b94c21a440b34a27726a5e",
+      "destination": "gateway",
+      "id": "spoofed-headers-valid-token",
+      "result": {
+        "content": "Fictional Harbor guide",
+        "resource": "doc-harbor",
+        "service": "documents",
+        "subject": "alice",
+        "tenant": "harbor"
+      },
+      "status": 200,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "d38ad0ff89a5477c863c205ed8c4a067",
+      "destination": "documents",
+      "error": "missing_token",
+      "id": "direct-missing-documents",
+      "status": 401,
+      "token_sha256": null
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "2c92665ef571427bae8b3e28af02135c",
+      "destination": "documents",
+      "error": "invalid_token",
+      "id": "direct-access-token-documents",
+      "status": 401,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "1bf565634e6e4d3aaeed59e7f1badd25",
+      "destination": "metrics",
+      "error": "missing_token",
+      "id": "direct-missing-metrics",
+      "status": 401,
+      "token_sha256": null
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "0be52027f8e34748bb71e4f7d11fce34",
+      "destination": "metrics",
+      "error": "invalid_token",
+      "id": "direct-access-token-metrics",
+      "status": 401,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "correlation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "destination": "documents",
+      "id": "direct-valid-delegation",
+      "result": {
+        "content": "Fictional Harbor guide",
+        "resource": "doc-harbor",
+        "service": "documents",
+        "subject": "alice",
+        "tenant": "harbor"
+      },
+      "status": 200,
+      "token_sha256": "14f78e9850b6b4a8fe9e7ff84ec061dc5130b6264a0653d36c892cf0a8ffb8f9"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "45c845fc67e440928bb2468f78371586",
+      "destination": "metrics",
+      "error": "invalid_token",
+      "id": "wrong-backend-audience",
+      "status": 401,
+      "token_sha256": "14f78e9850b6b4a8fe9e7ff84ec061dc5130b6264a0653d36c892cf0a8ffb8f9"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "destination": "documents",
+      "error": "binding_denied",
+      "id": "wrong-delegated-resource",
+      "status": 403,
+      "token_sha256": "14f78e9850b6b4a8fe9e7ff84ec061dc5130b6264a0653d36c892cf0a8ffb8f9"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "59a651ac92034acc8e342a7eb4d11e72",
+      "destination": "gateway",
+      "error": "policy_unavailable",
+      "id": "gateway-policy-failure",
+      "status": 503,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "111f01b4d39e4bf1836a0f74d434e377",
+      "destination": "documents",
+      "error": "policy_unavailable",
+      "id": "backend-policy-failure",
+      "status": 503,
+      "token_sha256": "14f78e9850b6b4a8fe9e7ff84ec061dc5130b6264a0653d36c892cf0a8ffb8f9"
+    },
+    {
+      "correlation_id": "593df23c8fe64c6a90d06bfae8200350",
+      "destination": "gateway",
+      "id": "policy-restored",
+      "result": {
+        "content": "Fictional Harbor guide",
+        "resource": "doc-harbor",
+        "service": "documents",
+        "subject": "alice",
+        "tenant": "harbor"
+      },
+      "status": 200,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "d8448810b3c44567a36f88cb3018af32",
+      "destination": "gateway",
+      "error": "upstream_unavailable",
+      "id": "backend-unavailable",
+      "status": 503,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "correlation_id": "3525b64cb9b441d6bf8dfac558727dc2",
+      "destination": "gateway",
+      "id": "backend-recovered",
+      "result": {
+        "content": "Fictional Harbor guide",
+        "resource": "doc-harbor",
+        "service": "documents",
+        "subject": "alice",
+        "tenant": "harbor"
+      },
+      "status": 200,
+      "token_sha256": "f56f6c2d218ca2f8a26a5c22f68e12f6051877d90571bc2274425ffd9087bb18"
+    },
+    {
+      "backend_allow_counts_unchanged": true,
+      "correlation_id": "6a8f2eeb8e6d47c1bccf5783ff9df6bd",
+      "destination": "documents",
+      "error": "missing_token",
+      "id": "direct-still-denied-after-restart",
+      "status": 401,
+      "token_sha256": null
+    }
+  ],
+  "observed_seconds": 12.441204,
+  "platform": "macOS-26.7.4-arm64-arm-64bit",
+  "policy_restoration": {
+    "exact_original_sha256": "0fb259b16bce04730f1ce389c3255215709c6bed78e37694fedd468f125a7d9e",
+    "restored_sha256": "0fb259b16bce04730f1ce389c3255215709c6bed78e37694fedd468f125a7d9e"
+  },
+  "processes": [
+    {
+      "pid": 58892,
+      "port": 57084,
+      "process_id": "2aeb6596b1cc4aecbb149ad5bfa69acc",
+      "role": "documents"
+    },
+    {
+      "pid": 58900,
+      "port": 57085,
+      "process_id": "745ce71137954393ab95adc1a0a14737",
+      "role": "metrics"
+    },
+    {
+      "pid": 58908,
+      "port": 57086,
+      "process_id": "ff8e03cb338d45d2a17a6b4689e2731e",
+      "role": "gateway"
+    },
+    {
+      "pid": 58941,
+      "port": 57084,
+      "process_id": "19f4a72a43324a1e8951072dba516441",
+      "role": "documents"
+    }
+  ],
+  "python": "3.12.2",
+  "retained_child_logs": {
+    "documents-1.jsonl": {
+      "observed_bytes": 0,
+      "retained_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    "documents-2.jsonl": {
+      "observed_bytes": 0,
+      "retained_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    "gateway-1.jsonl": {
+      "observed_bytes": 0,
+      "retained_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    "metrics-1.jsonl": {
+      "observed_bytes": 0,
+      "retained_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    }
+  },
+  "runtime_kind": "three independent HTTP processes with independent authorization",
+  "stage": "scenarios_passed",
+  "status": "PASS"
+}
